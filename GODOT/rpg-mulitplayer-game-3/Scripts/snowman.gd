@@ -4,6 +4,7 @@ extends CharacterBody3D
 # - Powiedz mi, po co jest ten bałwan?
 # - Właśnie po co?
 # - Otóż to, nikt nie wie po co, więc nie musisz się obawiać, że ktoś zapyta. Wiesz co robi ten bałwan? On odpowiada żywotnym potrzebom całego społeczeństwa. To jest bałwan na skalę naszych możliwości. Ty wiesz co my robimy tym bałwanem? My otwieramy oczy niedowiarkom. Patrzcie, mówimy, to nasze, przez nas wykonane i to nie jest nasze ostatnie słowo! I nikt nie ma prawa się przyczepić, bo to jest bałwan społeczny, w oparciu o sześć instytucji – który sobie stopnieje, do wiosny na świeżym powietrzu, i co się wtedy zrobi?
+# - Nie no ale tak na serio po co ten bałwan?
 
 @export var follow_speed: float
 @export var rotation_speed: float

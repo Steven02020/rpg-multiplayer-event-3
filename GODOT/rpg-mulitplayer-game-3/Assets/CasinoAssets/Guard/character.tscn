@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b6xa2jvovj4nk"]
+
+[ext_resource type="PackedScene" uid="uid://78605rnu3gth" path="res://Assets/CasinoAssets/Guard/character.glb" id="1_xs8h5"]
+[ext_resource type="Script" uid="uid://vn1062gynypi" path="res://Assets/CasinoAssets/Guard/guard.gd" id="2_f18kq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n0tb7"]
+
+[node name="character" unique_id=1906134546 instance=ExtResource("1_xs8h5")]
+script = ExtResource("2_f18kq")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1223180997) index="0" unique_id=662031948]
+bones/4/rotation = Quaternion(3.906027e-09, 4.9288534e-08, 0.04369172, 0.9990451)
+bones/6/rotation = Quaternion(5.1534872e-08, -6.0387144e-08, -0.5069317, 0.86198616)
+bones/7/rotation = Quaternion(7.0099966e-09, -2.860616e-08, -0.19286442, 0.9812255)
+bones/8/rotation = Quaternion(7.423986e-09, -2.040514e-09, -0.07427579, 0.99723774)
+bones/10/rotation = Quaternion(5.0331593e-08, 6.066279e-08, 0.49748236, 0.8674742)
+bones/11/rotation = Quaternion(6.0737575e-09, 2.8818931e-08, 0.15706442, 0.9875884)
+bones/12/rotation = Quaternion(6.7658905e-09, 3.1381284e-09, 0.1995017, 0.97989756)
+bones/14/rotation = Quaternion(-0.7546808, -8.519714e-08, 9.467827e-08, 0.6560921)
+bones/15/rotation = Quaternion(-0.0016827065, 1.7257746e-07, 1.6408846e-08, 0.99999857)
+bones/17/rotation = Quaternion(-0.7546808, 8.519714e-08, -9.467827e-08, 0.6560921)
+bones/18/rotation = Quaternion(-0.0016827065, -1.7257746e-07, -1.6408846e-08, 0.99999857)
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=264829664]
+autoplay = &"Idle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3" unique_id=2057504937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0713122, 0)
+shape = SubResource("CapsuleShape3D_n0tb7")

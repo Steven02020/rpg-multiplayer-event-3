@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://pj04xk7vu7vr" path="res://Assets/BuildingParts/Building_Wall_2m_LargeWindow_Top.tscn" id="13_6feye"]
 [ext_resource type="PackedScene" uid="uid://ono2sa4ivn8c" path="res://Assets/BuildingParts/Street_Lamp.tscn" id="19_1r8y1"]
 [ext_resource type="PackedScene" uid="uid://bc2s8mp0gf01h" path="res://Assets/BuildingParts/Building_Addon_Banner_Cyan.tscn" id="20_cmwhy"]
+[ext_resource type="PackedScene" uid="uid://dkk12uajaem5b" path="res://Assets/BuildingParts/Building_Addon_Banner_Casyno.tscn" id="21_ivfjp"]
 [ext_resource type="PackedScene" uid="uid://dws28ijss8eyh" path="res://Assets/BuildingParts/Building_Addon_Banner_Pink.tscn" id="21_yt7c5"]
 [ext_resource type="Material" uid="uid://blo3saqg14cev" path="res://Assets/snow.tres" id="22_7d13l"]
 [ext_resource type="PackedScene" uid="uid://cq00ipn1po30o" path="res://Assets/BuildingParts/Street_ChristmasLights.tscn" id="23_dod1m"]
@@ -25,6 +26,9 @@
 [ext_resource type="PackedScene" uid="uid://7uxrn0idkhqw" path="res://Scenes/pins.tscn" id="25_tgfwc"]
 [ext_resource type="PackedScene" uid="uid://ntnl3wrysnk7" path="res://Scenes/road_center_line.tscn" id="26_road_markings"]
 [ext_resource type="PackedScene" uid="uid://3fxs4b21a57k" path="res://Scenes/sidewalk.tscn" id="27_sidewalk"]
+[ext_resource type="PackedScene" uid="uid://bdn4eg4xuygrd" path="res://Assets/BuildingParts/Building_Addon_Banner_Casino.tscn" id="28_mp1t7"]
+[ext_resource type="PackedScene" uid="uid://txnqstg3l3t7" path="res://Assets/CasinoAssets/Guard/guard.tscn" id="29_mp1t7"]
+[ext_resource type="PackedScene" uid="uid://df1jx0eiy0g2h" path="res://Assets/CasinoAssets/Wheelspin/wheelSpin.tscn" id="30_7rv7f"]
 [ext_resource type="Texture2D" uid="uid://bvsntsr47o548" path="res://Assets/Sprites/Baller_jumpscare.png" id="99_ballerjs"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_road"]
@@ -163,9 +167,13 @@ transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 0)
 
 [node name="Building_Foundation" parent="ArcadeBuilding" unique_id=242096239 instance=ExtResource("3_khjn2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02430942, -0.7691827, 0.25076652)
 
 [node name="Building_Ceiling" parent="ArcadeBuilding" unique_id=1842477840 instance=ExtResource("4_12jfq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="Building_Ceiling2" parent="ArcadeBuilding" unique_id=1752983263 instance=ExtResource("4_12jfq")]
+transform = Transform3D(-0.0073916675, 0, -0.9999727, 0, 1, 0, 0.9999727, 0, -0.0073916675, 15.204284, 3.8229618, 14.678128)
 
 [node name="Foundation2" type="MeshInstance3D" parent="ArcadeBuilding" unique_id=1853739686]
 transform = Transform3D(5.2, 0, 0, 0, 2.1, 0, 0, 0, 1.1, 0, 5, 0)
@@ -173,6 +181,14 @@ material_override = ExtResource("3_dpbhl")
 mesh = SubResource("BoxMesh_lrk4t")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ArcadeBuilding/Foundation2" unique_id=1110987407]
+shape = SubResource("BoxShape3D_yhv6d")
+
+[node name="Foundation3" type="MeshInstance3D" parent="ArcadeBuilding" unique_id=1127085856]
+transform = Transform3D(5.2, 0, 0, 0, 2.1, 0, 0, 0, 1.1, 0, 5, 0)
+material_override = ExtResource("3_dpbhl")
+mesh = SubResource("BoxMesh_lrk4t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArcadeBuilding/Foundation3" unique_id=1062520421]
 shape = SubResource("BoxShape3D_yhv6d")
 
 [node name="BuildingWall_2m17" parent="ArcadeBuilding" unique_id=168186810 instance=ExtResource("4_dpbhl")]
@@ -469,91 +485,154 @@ transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.70710
 [node name="BuildingWall_2m12" parent="ArcadeBuilding3" unique_id=24721400 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -9.5, 0, -10.5)
 
-[node name="ArcadeBuilding4" type="Node3D" parent="." unique_id=1182871105]
+[node name="CasinoBuilding4" type="Node3D" parent="." unique_id=1182871105]
 transform = Transform3D(-2.1855693e-07, 0, 1, 0, 1, 0, -1, 0, -2.1855693e-07, -15, 1, -15)
 
-[node name="Building_Foundation" parent="ArcadeBuilding4" unique_id=904979959 instance=ExtResource("3_khjn2")]
+[node name="Building_Foundation" parent="CasinoBuilding4" unique_id=904979959 instance=ExtResource("3_khjn2")]
 
-[node name="BuildingWall_2m17" parent="ArcadeBuilding4" unique_id=851593042 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m17" parent="CasinoBuilding4" unique_id=851593042 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.9999999, 0, 1.4901161e-07, 0, 1, 0, -1.4901161e-07, 0, 0.9999999, 0, 4, 0)
 
-[node name="BuildingWall_2m18" parent="ArcadeBuilding4" unique_id=244041229 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m18" parent="CasinoBuilding4" unique_id=244041229 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.9999999, 0, 1.4901161e-07, 0, 1, 0, -1.4901161e-07, 0, 0.9999999, 0, 8, 0)
 
-[node name="BuildingWall_2m" parent="ArcadeBuilding4" unique_id=803180190 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m" parent="CasinoBuilding4" unique_id=803180190 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 3.5, 0, -1.5)
 
-[node name="BuildingWall_2m4" parent="ArcadeBuilding4" unique_id=2123672261 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m4" parent="CasinoBuilding4" unique_id=2123672261 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -3.5, 0, -1.5)
 
-[node name="BuildingWall_2m5" parent="ArcadeBuilding4" unique_id=1114512876 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m5" parent="CasinoBuilding4" unique_id=1114512876 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -6.5, 0, -4.5)
 
-[node name="BuildingWall_2m6" parent="ArcadeBuilding4" unique_id=1028785742 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m6" parent="CasinoBuilding4" unique_id=1028785742 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -9.5, 0, -7.5)
 
-[node name="BuildingWall_2m2" parent="ArcadeBuilding4" unique_id=1638935770 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m2" parent="CasinoBuilding4" unique_id=1638935770 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 6.5, 0, -4.5)
 
-[node name="BuildingWall_2m3" parent="ArcadeBuilding4" unique_id=572625379 instance=ExtResource("5_n2p7l")]
+[node name="BuildingWall_2m3" parent="CasinoBuilding4" unique_id=572625379 instance=ExtResource("5_n2p7l")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 9.5, 0, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom" parent="ArcadeBuilding4" unique_id=1256293235 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom" parent="CasinoBuilding4" unique_id=1256293235 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -3.5, 4, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom3" parent="ArcadeBuilding4" unique_id=758520596 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom3" parent="CasinoBuilding4" unique_id=758520596 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -6.5, 4, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom4" parent="ArcadeBuilding4" unique_id=268977762 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom4" parent="CasinoBuilding4" unique_id=268977762 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -9.5, 4, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom5" parent="ArcadeBuilding4" unique_id=1306402155 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom5" parent="CasinoBuilding4" unique_id=1306402155 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 3.5, 4, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom6" parent="ArcadeBuilding4" unique_id=550049208 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom6" parent="CasinoBuilding4" unique_id=550049208 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 6.5, 4, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom7" parent="ArcadeBuilding4" unique_id=1348718799 instance=ExtResource("12_lrk4t")]
+[node name="BuildingWall_2m_LargeWindow_Bottom7" parent="CasinoBuilding4" unique_id=1348718799 instance=ExtResource("12_lrk4t")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 9.5, 4, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom2" parent="ArcadeBuilding4" unique_id=643660394 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom2" parent="CasinoBuilding4" unique_id=643660394 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -3.5, 8, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom8" parent="ArcadeBuilding4" unique_id=716739382 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom8" parent="CasinoBuilding4" unique_id=716739382 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -6.5, 8, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom9" parent="ArcadeBuilding4" unique_id=1517017502 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom9" parent="CasinoBuilding4" unique_id=1517017502 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.70710677, -9.5, 8, -7.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom10" parent="ArcadeBuilding4" unique_id=1881640711 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom10" parent="CasinoBuilding4" unique_id=1881640711 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 3.5, 8, -1.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom11" parent="ArcadeBuilding4" unique_id=1270454177 instance=ExtResource("13_6feye")]
+[node name="BuildingWall_2m_LargeWindow_Bottom11" parent="CasinoBuilding4" unique_id=1270454177 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 6.5, 8, -4.5)
 
-[node name="BuildingWall_2m_LargeWindow_Bottom12" parent="ArcadeBuilding4" unique_id=570128032 instance=ExtResource("13_6feye")]
+[node name="OmniLight3D3" type="OmniLight3D" parent="CasinoBuilding4" unique_id=1260397889]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 1.4361811, 5.689087, 1.3223801)
+light_color = Color(0.965362, 0.8951091, 7.70092e-07, 1)
+light_energy = 2.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="CasinoBuilding4" unique_id=485010024]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, -0.7693424, 5.689087, 1.3223801)
+light_color = Color(0.965362, 0.8951091, 7.70092e-07, 1)
+light_energy = 2.5
+
+[node name="Label3D2" type="Label3D" parent="CasinoBuilding4" unique_id=392862243]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0.0087919235, 5.844777, 1.1180315)
+modulate = Color(0.9647059, 0.89411765, 0, 1)
+text = "CASINO"
+font_size = 240
+outline_size = 80
+
+[node name="Foundation3" type="MeshInstance3D" parent="CasinoBuilding4" unique_id=675054580]
+transform = Transform3D(5.2, 0, 0, 0, 2.1, 0, 0, 0, 1.1, 0.023871422, 5.7655096, 0.47855186)
+material_override = ExtResource("3_dpbhl")
+mesh = SubResource("BoxMesh_lrk4t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CasinoBuilding4/Foundation3" unique_id=1342989483]
+shape = SubResource("BoxShape3D_yhv6d")
+
+[node name="BuildingWall_2m_LargeWindow_Bottom12" parent="CasinoBuilding4" unique_id=570128032 instance=ExtResource("13_6feye")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 9.5, 8, -7.5)
 
-[node name="BuildingWall_2m7" parent="ArcadeBuilding4" unique_id=1763498841 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m7" parent="CasinoBuilding4" unique_id=1763498841 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-0.70710677, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710677, 9.5, 0, -10.5)
 
-[node name="BuildingWall_2m8" parent="ArcadeBuilding4" unique_id=1254182123 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m8" parent="CasinoBuilding4" unique_id=1254182123 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-0.70710677, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710677, 6.5, 0, -13.5)
 
-[node name="BuildingWall_2m9" parent="ArcadeBuilding4" unique_id=39993384 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m9" parent="CasinoBuilding4" unique_id=39993384 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-0.70710677, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710677, 3.5, 0, -16.5)
 
-[node name="BuildingWall_2m10" parent="ArcadeBuilding4" unique_id=347043574 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m10" parent="CasinoBuilding4" unique_id=347043574 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -3.5, 0, -16.5)
 
-[node name="BuildingWall_2m13" parent="ArcadeBuilding4" unique_id=1266319477 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m13" parent="CasinoBuilding4" unique_id=1266319477 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, -18)
 
-[node name="BuildingWall_2m11" parent="ArcadeBuilding4" unique_id=530378802 instance=ExtResource("4_dpbhl")]
+[node name="BuildingWall_2m11" parent="CasinoBuilding4" unique_id=530378802 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -6.5, 0, -13.5)
 
-[node name="BuildingWall_2m12" parent="ArcadeBuilding4" unique_id=147500293 instance=ExtResource("4_dpbhl")]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -9.5, 0, -10.5)
+[node name="BuildingWall_2m12" parent="CasinoBuilding4" unique_id=147500293 instance=ExtResource("4_dpbhl")]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -9.499998, 0, -10.499997)
+
+[node name="Building_Addon_Banner_Casino2" parent="CasinoBuilding4" unique_id=1563988931 instance=ExtResource("28_mp1t7")]
+transform = Transform3D(0.70710695, 0, 0.7071066, 0, 1, 0, -0.7071066, 0, 0.70710695, 4.8367243, 5.914527, -2.9201975)
+
+[node name="Building_Addon_Banner_Casino" parent="CasinoBuilding4" unique_id=82402407 instance=ExtResource("21_ivfjp")]
+transform = Transform3D(0.7071066, 0, -0.70710695, 0, 1, 0, 0.70710695, 0, 0.7071066, -7.8197236, 7.022682, -5.8235674)
+
+[node name="Building_Lamp4" parent="CasinoBuilding4" unique_id=344913109 instance=ExtResource("11_827co")]
+transform = Transform3D(-3.059797e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 3.059797e-07, 1.3374798e-14, 0.30657673, 3.797916, -5.134755)
+
+[node name="Building_Lamp5" parent="CasinoBuilding4" unique_id=873501349 instance=ExtResource("11_827co")]
+transform = Transform3D(-3.059797e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 3.059797e-07, 1.3374798e-14, 0.3065796, 3.797916, -13.725633)
+
+[node name="Building_Lamp6" parent="CasinoBuilding4" unique_id=1667206837 instance=ExtResource("11_827co")]
+transform = Transform3D(-3.059797e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 3.059797e-07, 1.3374798e-14, 7.0139513, 3.797916, -7.7690096)
+
+[node name="guard" parent="CasinoBuilding4" unique_id=1893066932 node_paths=PackedStringArray("player", "boxContainer") instance=ExtResource("29_mp1t7")]
+transform = Transform3D(1.292255, 0, 0.14169243, 0, 1.3, 0, -0.14169243, 0, 1.292255, -2.4317179, 2.3841858e-07, 1.74926)
+player = NodePath("../../Player")
+boxContainer = NodePath("../../ProjectileContainer")
+
+[node name="guard2" parent="CasinoBuilding4" unique_id=572668568 node_paths=PackedStringArray("player", "boxContainer") instance=ExtResource("29_mp1t7")]
+transform = Transform3D(1.292255, 0, 0.14169243, 0, 1.3, 0, -0.14169243, 0, 1.292255, 2.27032, 2.3841858e-07, 1.7492609)
+player = NodePath("../../Player")
+boxContainer = NodePath("../../ProjectileContainer")
+
+[node name="guard3" parent="CasinoBuilding4" unique_id=1319216707 node_paths=PackedStringArray("player", "boxContainer") instance=ExtResource("29_mp1t7")]
+transform = Transform3D(-0.16734003, 0, -1.2891849, 0, 1.3, 0, 1.2891849, 0, -0.16734003, 7.7290525, 1.0575962, -7.6083593)
+player = NodePath("../../Player")
+boxContainer = NodePath("../../ProjectileContainer")
+
+[node name="guard4" parent="CasinoBuilding4" unique_id=231800423 node_paths=PackedStringArray("player", "boxContainer") instance=ExtResource("29_mp1t7")]
+transform = Transform3D(1.299796, 0, 0.023042751, 0, 1.3, 0, -0.023042751, 0, 1.299796, -0.43715668, 1.0575962, -15.2672205)
+player = NodePath("../../Player")
+boxContainer = NodePath("../../ProjectileContainer")
+
+[node name="WheelSpin" parent="CasinoBuilding4" unique_id=2024974717 instance=ExtResource("30_7rv7f")]
+transform = Transform3D(2.2594085, 0, -0.11464487, 0, 2.2623153, 0, 0.11464487, 0, 2.2594085, 0.2860813, 1.2233052, -5.9826975)
 
 [node name="Player" parent="." unique_id=37705661 node_paths=PackedStringArray("start_point") instance=ExtResource("2_k1whg")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -13.44236)
@@ -732,9 +811,6 @@ transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0
 [node name="BuildingWall_2m" parent="." unique_id=629701453 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 1, -15)
 
-[node name="BuildingWall_2m2" parent="." unique_id=281256960 instance=ExtResource("4_dpbhl")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15, 1, -15)
-
 [node name="BuildingWall_2m3" parent="." unique_id=1060485954 instance=ExtResource("4_dpbhl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -30)
 
@@ -786,17 +862,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, 5)
 [node name="Street_Lamp13" parent="." unique_id=1049442373 instance=ExtResource("19_1r8y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 5)
 
-[node name="Building_Addon_Banner_Pink" parent="." unique_id=2001931015 instance=ExtResource("20_cmwhy")]
-transform = Transform3D(-0.70710665, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710665, -18, 5, -20)
-
 [node name="Building_Addon_Banner_Pink2" parent="." unique_id=991975243 instance=ExtResource("20_cmwhy")]
 transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 21, 7, -7)
 
 [node name="Building_Addon_Banner_Pink3" parent="." unique_id=1784788829 instance=ExtResource("21_yt7c5")]
 transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, 5, 5, -33)
-
-[node name="Building_Addon_Banner_Pink4" parent="." unique_id=1346822413 instance=ExtResource("21_yt7c5")]
-transform = Transform3D(0.7071066, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071066, -21, 8, -7)
 
 [node name="SnowParticles" type="GPUParticles3D" parent="." unique_id=2057006199]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 15, -15)
@@ -888,3 +958,5 @@ transform = Transform3D(0.31334966, 0, 0.94963783, 0, 1, 0, -0.94963783, 0, 0.31
 
 [node name="Pins" parent="." unique_id=660414019 instance=ExtResource("25_tgfwc")]
 transform = Transform3D(0.28284273, 0, 0.28284273, 0, 0.4, 0, -0.28284273, 0, 0.28284273, -12.592561, 0.53717446, -27.605345)
+
+[node name="ProjectileContainer" type="Node3D" parent="." unique_id=637241475]

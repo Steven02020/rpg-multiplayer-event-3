@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://df1jx0eiy0g2h"]
+
+[ext_resource type="PackedScene" uid="uid://bhit83grs4368" path="res://Assets/CasinoAssets/Wheelspin/WheelspinObject.tscn" id="1_ggdts"]
+[ext_resource type="Script" uid="uid://m4flc8nteo5l" path="res://Assets/CasinoAssets/Wheelspin/wheel_spin.gd" id="1_j8n03"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_prtbk"]
+size = Vector3(0.8408203, 0.8286743, 0.6385689)
+
+[node name="WheelSpin" type="Area3D" unique_id=834886794]
+collision_mask = 0
+script = ExtResource("1_j8n03")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1615839022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0063476563, 0.32876587, 0.19253355)
+shape = SubResource("BoxShape3D_prtbk")
+
+[node name="wheelspin" parent="." unique_id=96689789 instance=ExtResource("1_ggdts")]

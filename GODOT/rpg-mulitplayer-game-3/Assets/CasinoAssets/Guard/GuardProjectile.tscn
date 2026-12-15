@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://jvtd2hjfbfox"]
+
+[ext_resource type="Script" uid="uid://b6lxwj7pspmbp" path="res://Assets/CasinoAssets/Guard/guardProjectile.gd" id="1_dtqer"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n0tb7"]
+radius = 0.11219955
+
+[sub_resource type="SphereMesh" id="SphereMesh_n0tb7"]
+
+[node name="Projectile" type="CharacterBody3D" unique_id=1531261048]
+script = ExtResource("1_dtqer")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=38091407]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1330627835]
+shape = SubResource("SphereShape3D_n0tb7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=157770754]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("SphereMesh_n0tb7")
+
+[node name="Timer" type="Timer" parent="." unique_id=277431738]
+wait_time = 5.0
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

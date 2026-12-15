@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bhit83grs4368"]
+
+[ext_resource type="PackedScene" uid="uid://cd1lso2b5ocoj" path="res://Assets/CasinoAssets/Wheelspin/wheelspin.glb" id="1_b3fp4"]
+[ext_resource type="Script" uid="uid://buhmr1l7edm7h" path="res://Assets/CasinoAssets/Wheelspin/wheelspin_object.gd" id="2_krgal"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n0tb7"]
+size = Vector3(0.79156494, 0.8347168, 0.21679688)
+
+[node name="wheelspin" unique_id=96689789 instance=ExtResource("1_b3fp4")]
+script = ExtResource("2_krgal")
+
+[node name="Cylinder" parent="." index="0" unique_id=1457881492]
+transform = Transform3D(6.5087605e-16, 1.48903085e-08, 0.34065056, 0.34065056, -1.48903085e-08, 0, 1.48903085e-08, 0.34065056, -1.48903085e-08, 0, 0.35047093, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=953657612]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=549446452]
+transform = Transform3D(1.1940762, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008239746, 0.34387207, -0.064453125)
+shape = SubResource("BoxShape3D_n0tb7")
