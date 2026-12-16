@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://clqp0vonv74n7"]
+
+[ext_resource type="Script" uid="uid://pdw47iu361p8" path="res://Scripts/skyrim_player.gd" id="1_se2t0"]
+[ext_resource type="PackedScene" uid="uid://bkg8rjbqehv70" path="res://Assets/Skyrim/Lock.blend" id="2_ciqh0"]
+[ext_resource type="PackedScene" uid="uid://b1a1ie1i5iq0o" path="res://Assets/Skyrim/Pick.blend" id="2_egrvk"]
+
+[sub_resource type="Environment" id="Environment_og5y5"]
+
+[node name="Lockpicking" type="Node3D" unique_id=590683485]
+
+[node name="SkyrimPlayer" type="CharacterBody3D" parent="." unique_id=424566270 node_paths=PackedStringArray("lock", "pick", "camera")]
+script = ExtResource("1_se2t0")
+lock = NodePath("../Lock/Lock")
+pick = NodePath("../Lock/Lock/Pick")
+camera = NodePath("Camera3D")
+metadata/_custom_type_script = "uid://1vttavusjbig"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SkyrimPlayer" unique_id=1321666094]
+transform = Transform3D(0.73336124, 0, 0.6798392, -0.20939037, 0.9513864, 0.22587515, -0.6467897, -0.30799985, 0.6977099, 1.0163417, 0.98283756, 0.12223542)
+
+[node name="Camera3D" type="Camera3D" parent="SkyrimPlayer" unique_id=1315352962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12223542)
+environment = SubResource("Environment_og5y5")
+
+[node name="Lock" type="Node" parent="." unique_id=1870842254]
+
+[node name="Lock" parent="Lock" unique_id=1867324571 instance=ExtResource("2_ciqh0")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1.3240659)
+
+[node name="Pick" parent="Lock/Lock" unique_id=390296217 instance=ExtResource("2_egrvk")]
+transform = Transform3D(-0.746, 0, 6.521739e-08, 0, 1, 0, -6.521739e-08, 0, -0.746, -1.7653633e-08, 0.25196314, 0.2019341)
