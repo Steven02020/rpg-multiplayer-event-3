@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bp2g85tftwm0l" path="res://Scripts/arcade.gd" id="1_3h0sf"]
 [ext_resource type="PackedScene" uid="uid://duw1hupfen355" path="res://Scenes/box.tscn" id="1_3ufcg"]
+[ext_resource type="PackedScene" uid="uid://cwgfhfvnm2u23" path="res://Assets/Arcade/arcade.glb" id="3_i82s6"]
+[ext_resource type="PackedScene" uid="uid://cbb1avj1pmkme" path="res://Assets/Arcade/arcade.tscn" id="4_o2jrl"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_pa0xc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3h0sf"]
-size = Vector3(1, 2.2973633, 1.3304443)
+size = Vector3(1, 2.0793457, 1.3304443)
 
 [node name="Arcade" type="StaticBody3D" unique_id=665663550 node_paths=PackedStringArray("cameraPosition")]
 script = ExtResource("1_3h0sf")
@@ -15,40 +17,55 @@ lookAtAnimationDuration = 0.5
 
 [node name="Box" parent="." unique_id=1591399288 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.8506501, 0, 0, 0, 1.1332172, 0.14407967, 0, -0.32894903, 0.3446869, 0.0036351085, 1.4206083, -0.6279993)
-
-[node name="Label3D" type="Label3D" parent="Box" unique_id=1377765148]
-transform = Transform3D(1, 0, 0, 0, 1, -4.4703484e-08, 0, 1.1920929e-07, 1.0000001, 0, 0.39229435, 0.5036478)
-text = "Placeholder"
-font_size = 42
+visible = false
 
 [node name="Box2" parent="." unique_id=56543312 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.063599996, 0, 0, 0, 0.066, 0, 0, 0, 0.06, -0.20102495, 1.1784731, 0.0610857)
+visible = false
 
 [node name="Box3" parent="." unique_id=353098437 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.063599996, 0, 0, 0, 0.066, 0, 0, 0, 0.06, -0.1270451, 1.1784731, 0.15438938)
+visible = false
 
 [node name="Box4" parent="." unique_id=510180310 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.063599996, 0, 0, 0, 0.066, 0, 0, 0, 0.06, -0.2768373, 1.1784731, 0.15353298)
+visible = false
 
 [node name="Box5" parent="." unique_id=1290874529 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.063599996, 0, 0, 0, 0.066, 0, 0, 0, 0.06, -0.20543456, 1.1784731, 0.23223019)
+visible = false
 
 [node name="Box6" parent="." unique_id=556434105 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.063599996, 0, 0, 0, 0.066, 0, 0, 0, 0.06, 0.2312774, 1.358435, 0.087361336)
+visible = false
 
 [node name="Box7" parent="." unique_id=1816131597 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.031799998, 0, 0, 0, 0.234, 0, 0, 0, 0.02, 0.2312774, 1.2185936, 0.087361336)
+visible = false
 
 [node name="Box8" parent="." unique_id=1686829464 instance=ExtResource("1_3ufcg")]
 transform = Transform3D(0.795, 0, 0, 0, 1.2, 0, 0, 0, 1, 0.0036351085, 0.55231404, -0.16785526)
+visible = false
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=14534935]
-transform = Transform3D(0.7, 0, 0, 0, 0.6701166, 0.20234562, 0, -0.20234562, 0.6701166, 0, 1.4805053, -0.4379988)
+transform = Transform3D(0.715, 0, 0, 0, 0.6844762, 0.2066816, 0, -0.2066816, 0.6844762, 0, 1.3955348, -0.4272204)
 mesh = SubResource("QuadMesh_pa0xc")
 
 [node name="CameraPosition" type="Node3D" parent="." unique_id=384260628]
-transform = Transform3D(1, 0, 0, 0, 0.9573094, 0.28906518, 0, -0.28906518, 0.9573094, 0, 1.6203252, 0.025048196)
+transform = Transform3D(1, 0, 0, 0, 0.9573094, 0.28906518, 0, -0.28906518, 0.9573094, 0, 1.5498849, 0.025048196)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1830967097]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.923584, -0.31402588)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0325928, -0.31402588)
 shape = SubResource("BoxShape3D_3h0sf")
+
+[node name="arcade" parent="." unique_id=210491395 instance=ExtResource("3_i82s6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.196)
+visible = false
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1377765148]
+transform = Transform3D(0.656, 0, 0, 0, 0.8988793, 0.039387014, 0, -0.121098354, 0.29235873, 0.0036351085, 1.9270475, -0.24980748)
+text = "Placeholder"
+font_size = 42
+
+[node name="arcade2" parent="." unique_id=1893414929 instance=ExtResource("4_o2jrl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.196)

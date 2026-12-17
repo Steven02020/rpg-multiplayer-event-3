@@ -25,7 +25,7 @@ func _ready():
 	add_to_group("arcades")
 	
 	if arcade_name:
-		$Box/Label3D.text = arcade_name
+		$Label3D.text = arcade_name
 	
 	if screenQuad == null:
 		return
@@ -45,6 +45,7 @@ func _ready():
 
 func setScreen(texture):
 	var mat := StandardMaterial3D.new()
+	mat.disable_receive_shadows = true
 	mat.albedo_texture = texture
 	mat.emission_enabled = true
 	mat.emission_texture = texture
