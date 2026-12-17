@@ -17,7 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://pj04xk7vu7vr" path="res://Assets/BuildingParts/Building_Wall_2m_LargeWindow_Top.tscn" id="13_6feye"]
 [ext_resource type="PackedScene" uid="uid://ono2sa4ivn8c" path="res://Assets/BuildingParts/Street_Lamp.tscn" id="19_1r8y1"]
 [ext_resource type="PackedScene" uid="uid://bc2s8mp0gf01h" path="res://Assets/BuildingParts/Building_Addon_Banner_Cyan.tscn" id="20_cmwhy"]
+[ext_resource type="Script" uid="uid://dramvp607q8wp" path="res://Scripts/lockpicking_game.gd" id="20_ts8ld"]
 [ext_resource type="PackedScene" uid="uid://dkk12uajaem5b" path="res://Assets/BuildingParts/Building_Addon_Banner_Casyno.tscn" id="21_ivfjp"]
+[ext_resource type="PackedScene" uid="uid://clqp0vonv74n7" path="res://Scenes/Skyrim/lockpicking.tscn" id="21_ts8ld"]
 [ext_resource type="PackedScene" uid="uid://dws28ijss8eyh" path="res://Assets/BuildingParts/Building_Addon_Banner_Pink.tscn" id="21_yt7c5"]
 [ext_resource type="Material" uid="uid://blo3saqg14cev" path="res://Assets/snow.tres" id="22_7d13l"]
 [ext_resource type="PackedScene" uid="uid://cq00ipn1po30o" path="res://Assets/BuildingParts/Street_ChristmasLights.tscn" id="23_dod1m"]
@@ -718,7 +720,11 @@ text = "PRESS ANY KEY TO CONTINUE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Games" parent="." unique_id=1868850384 instance=ExtResource("4_5qidj")]
+[node name="Lockpicking" parent="." unique_id=1868850384 instance=ExtResource("4_5qidj")]
+script = ExtResource("20_ts8ld")
+level_scene = ExtResource("21_ts8ld")
+
+[node name="Games" parent="." unique_id=369343945 instance=ExtResource("4_5qidj")]
 
 [node name="ArcadeMachines" type="Node3D" parent="." unique_id=1613119055]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 9)
@@ -795,6 +801,13 @@ transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.965
 arcadeSubviewport = NodePath("../../Games")
 arcade_name = "Boxer"
 playerName = "BoxerPlayer"
+
+[node name="SkyrimArcade" parent="ArcadeMachines" unique_id=1212712824 node_paths=PackedStringArray("arcadeSubviewport") instance=ExtResource("3_ugu88")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -5.7722807, 0.99999976, -3.1829653)
+arcadeSubviewport = NodePath("../../Lockpicking")
+arcade_name = "Skyrim II"
+playerName = "SkyrimPlayer"
+tokenCost = 0
 
 [node name="Sidewalk" parent="." unique_id=1990940162 instance=ExtResource("27_sidewalk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
