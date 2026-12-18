@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cbb1avj1pmkme"]
+
+[ext_resource type="PackedScene" uid="uid://cwgfhfvnm2u23" path="res://Assets/Arcade/arcade.glb" id="1_t0fwa"]
+[ext_resource type="Texture2D" uid="uid://ccdn2ba32hrs6" path="res://Assets/Arcade/arcadeAlbedo.png" id="2_lgamu"]
+[ext_resource type="Texture2D" uid="uid://djtwwfyr7lie7" path="res://Assets/Arcade/arcadeAO.png" id="3_dtg7h"]
+[ext_resource type="Texture2D" uid="uid://cvkx0gtc3eede" path="res://Assets/Arcade/arcadeMetallic.png" id="4_bpcxl"]
+[ext_resource type="Texture2D" uid="uid://dsx2hxpjdmue5" path="res://Assets/Arcade/arcadeRouthness.png" id="5_7kyxv"]
+[ext_resource type="Texture2D" uid="uid://3dh7wbhbepnd" path="res://Assets/Arcade/arcadeNormal.png" id="5_lgamu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ak6u"]
+albedo_texture = ExtResource("2_lgamu")
+metallic = 1.0
+metallic_texture = ExtResource("4_bpcxl")
+roughness_texture = ExtResource("5_7kyxv")
+normal_enabled = true
+normal_texture = ExtResource("5_lgamu")
+ao_enabled = true
+ao_texture = ExtResource("3_dtg7h")
+
+[node name="arcade" unique_id=1893414929 instance=ExtResource("1_t0fwa")]
+
+[node name="arcade_body" parent="." index="0" unique_id=429206345]
+material_override = SubResource("StandardMaterial3D_0ak6u")
